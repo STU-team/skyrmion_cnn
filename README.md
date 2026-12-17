@@ -17,12 +17,12 @@ DOI: [10.1038/s41598-025-89699-2](https://doi.org/10.1038/s41598-025-89699-2) �
 
 胆甾相液晶中的 **toron / skyrmion** 三维拓扑结构，其偏振光学显微（POM）纹理与自身螺距 η、外场电压 U、自由能之间存在非线性映射。本项目按论文技术路线，把这一「结构参数 → 光学纹理」正问题用物理仿真实现，再用卷积神经网络求解「光学纹理 → 结构参数」的反问题。
 
-两名成员的研究代码分别位于 `simulation-dataset/` 和 `cnn-inversion/`；图像参数预测平台位于 `platform/`，调用 `cnn-inversion/` 中的模型权重和图像预处理代码。
+研究代码分别位于 `simulation-dataset/` 和 `cnn-inversion/`；图像参数预测平台位于 `platform/`，调用 `cnn-inversion/` 中的模型权重和图像预处理代码。
 
-| 成员 | 职责 | 目录 | 主要产出 |
+| 模块 | 职责 | 目录 | 主要产出 |
 |------|------|------|----------|
-| **成员A** | 物理仿真、光学后处理、数据集工程 | [`simulation-dataset/`](simulation-dataset/) | toron 三维解析 ansatz、Frank-Oseen 自由能积分、3D 琼斯矩阵 POM 成像、968 张训练图数据集 + 440 张补充测试图 + 标签 + 划分表 |
-| **成员B** | CNN 建模、训练、评估、结果整理 | [`cnn-inversion/`](cnn-inversion/) | 3 套 Keras 网络、7 个任务的可复现训练与评估管线、`runs/` 全套产物、论文依据对照文档 |
+| **仿真与数据集模块** | 物理仿真、光学后处理、数据集工程 | [`simulation-dataset/`](simulation-dataset/) | toron 三维解析 ansatz、Frank-Oseen 自由能积分、3D 琼斯矩阵 POM 成像、968 张训练图数据集 + 440 张补充测试图 + 标签 + 划分表 |
+| **CNN 反演模块** | CNN 建模、训练、评估、结果整理 | [`cnn-inversion/`](cnn-inversion/) | 3 套 Keras 网络、7 个任务的可复现训练与评估管线、`runs/` 全套产物、论文依据对照文档 |
 
 总方案文档：[`docs/大创完整实施方案（2人全部负责代码，无时间线、含分工、任务清单、预期结果、降级预案、交付物）.docx`](docs/大创完整实施方案（2人全部负责代码，无时间线、含分工、任务清单、预期结果、降级预案、交付物）.docx)
 
@@ -36,7 +36,7 @@ DOI: [10.1038/s41598-025-89699-2](https://doi.org/10.1038/s41598-025-89699-2) �
 ├── CITATION.cff                  # 引用信息
 ├── .gitignore / .gitattributes
 │
-├── cnn-inversion/                # ── 成员 B：CNN 反演 ──────────────────
+├── cnn-inversion/                # ── CNN 反演模块：CNN 反演 ──────────────────
 │   ├── README.md                 #   代码逐文件说明、7 个任务的复现命令
 │   ├── requirements.txt          #   锁定版本依赖（tensorflow-cpu==2.21.0 等）
 │   ├── data/                     #   训练划分表及补充图开发/封存划分
@@ -70,9 +70,9 @@ DOI: [10.1038/s41598-025-89699-2](https://doi.org/10.1038/s41598-025-89699-2) �
 │   ├── assets/                   #   样式、脚本及两张内置示例图
 │   └── server/                   #   FastAPI 接口及测试
 │
-├── simulation-dataset/           # ── 成员 A：物理仿真与数据集工程 ─────
+├── simulation-dataset/           # ── 仿真与数据集模块：物理仿真与数据集工程 ─────
 │   ├── README.md                 #   仿真方法、关键参数（论文 Table 1）、简化声明
-│   ├── docs/                     #   交付文档（数据集 / 补充图 / 测试批次，给成员 B）
+│   ├── docs/                     #   交付文档（数据集 / 补充图 / 测试批次，给CNN 反演模块）
 │   │   ├── 数据集说明.md          #     字段含义、划分比例、使用禁忌
 │   │   ├── 补充图说明.md          #     补充测试数据集（440 张）交付说明
 │   │   ├── 补充图需求清单.md      #     补充测试数据集需求清单（已交付）
@@ -105,8 +105,8 @@ DOI: [10.1038/s41598-025-89699-2](https://doi.org/10.1038/s41598-025-89699-2) �
 ├── docs/                         # ── 项目文档 ────────────────────────
 │   ├── 论文依据.md                #   每条代码的论文依据 + 14 条 ASSUMPTION
 │   ├── 训练记录.md                #   7 个任务的训练与诊断全记录
-│   ├── 最终交付.md                #   成员 B 最终交付说明与验收结论
-│   ├── 工作记录.md                #   成员 A 工作日志（过程与决策）
+│   ├── 最终交付.md                #   CNN 反演模块 最终交付说明与验收结论
+│   ├── 工作记录.md                #   仿真与数据集模块 工作日志（过程与决策）
 │   └── 大创完整实施方案（...）.docx #  实施方案文档
 │
 └── paper/                        # ── 参考文献 ────────────────────────
@@ -117,9 +117,9 @@ DOI: [10.1038/s41598-025-89699-2](https://doi.org/10.1038/s41598-025-89699-2) �
 
 ## 3. 环境依赖
 
-成员 A、B 的研究代码依赖请分别安装；预测平台沿用成员 B 的依赖并额外安装 Web 服务依赖，启动方法见 [`platform/README.md`](platform/README.md)。推荐使用虚拟环境。
+仿真与数据集、CNN 反演两侧 的研究代码依赖请分别安装；预测平台沿用CNN 反演模块 的依赖并额外安装 Web 服务依赖，启动方法见 [`platform/README.md`](platform/README.md)。推荐使用虚拟环境。
 
-### 3.1 成员 B：CNN 训练与评估
+### 3.1 CNN 训练与评估（cnn-inversion）
 
 Python **3.11.x**（`cnn-inversion/requirements.txt` 按 3.11 / 3.13 双版本验证）。
 
@@ -145,7 +145,7 @@ pip install -r requirements.txt
 
 > **GPU 说明**：TensorFlow ≥ 2.11 在 Windows 原生不再支持 CUDA，本任务为 CPU 训练（实测足够）。
 
-### 3.2 成员 A：物理仿真与数据集生成
+### 3.2 物理仿真与数据集生成（simulation-dataset）
 
 ```bash
 cd simulation-dataset
@@ -314,14 +314,14 @@ Windows 双击 [`platform/start_platform.cmd`](platform/start_platform.cmd)。�
 
 | 文档 | 内容 |
 |------|------|
-| [`cnn-inversion/README.md`](cnn-inversion/README.md) | 成员 B 代码逐文件说明、实验任务清单与结果、复现/评估命令、产物格式 |
-| [`simulation-dataset/README.md`](simulation-dataset/README.md) | 成员 A 仿真方法、关键参数（对齐论文 Table 1）、数据集划分比例、简化假设表述规范 |
+| [`cnn-inversion/README.md`](cnn-inversion/README.md) | CNN 反演模块 代码逐文件说明、实验任务清单与结果、复现/评估命令、产物格式 |
+| [`simulation-dataset/README.md`](simulation-dataset/README.md) | 仿真与数据集模块 仿真方法、关键参数（对齐论文 Table 1）、数据集划分比例、简化假设表述规范 |
 | [`simulation-dataset/docs/数据集说明.md`](simulation-dataset/docs/数据集说明.md) | 数据集字段含义、图片规格、使用禁忌（团队内部数据接口约定） |
 | [`simulation-dataset/docs/补充图说明.md`](simulation-dataset/docs/补充图说明.md) | 440 张补充图：R/B 参数变异生成方法、开发/封存划分与使用范围 |
 | [`platform/README.md`](platform/README.md) | 平台启动、接口、验证方法与模型适用范围 |
 | [`docs/论文依据.md`](docs/论文依据.md) | **每条代码的论文依据**：架构块数、FC 节点数、激活函数、损失、优化器、EarlyStopping、划分比例，全部引用论文原文与页码；附 14 条论文未写明的假设（ASSUMPTION）；含 ⑦ 任务的失败与修复全过程 |
 | [`docs/训练记录.md`](docs/训练记录.md) | 7 个任务的训练与诊断全记录：多 seed 对照、patience 调优、混合螺距分类的误诊与更正、在线增强不可复现缺陷的定位与修复 |
-| [`docs/最终交付.md`](docs/最终交付.md) | 成员 B 最终交付说明、验收结论、不纳入正式交付的历史目录说明 |
+| [`docs/最终交付.md`](docs/最终交付.md) | CNN 反演模块 最终交付说明、验收结论、不纳入正式交付的历史目录说明 |
 
 ---
 
@@ -347,4 +347,4 @@ Windows 双击 [`platform/start_platform.cmd`](platform/start_platform.cmd)。�
 
 ## 10. 致谢
 
-本项目为大学生创新创业训练计划（大创）项目成果，两名成员全部负责代码实现并交叉评审。感谢论文作者 Terroa、Tasinkevych 与 Dias 公开完整的方法描述与参数表，使复现得以开展。
+本项目为大学生创新创业训练计划（大创）项目成果，全流程代码由项目组自行实现并交叉评审。感谢论文作者 Terroa、Tasinkevych 与 Dias 公开完整的方法描述与参数表，使复现得以开展。
